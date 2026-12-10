@@ -1,0 +1,257 @@
+# The 37 numbered beats (lettered ones included). Each has a "## Beat <id> · <title>" section in steps/step<step>.md. Slots are the {names} that section uses; see CONTRACTS.md section 4.
+beats:
+  - id: "1"
+    step: 0
+    title: "Open the build session in the right folder"
+    kind: prompt
+    closing: done
+    slots: []
+    max_blocks: 3
+    extended: true
+  - id: "2"
+    step: 0
+    title: "Prove the key, and meet the permission box"
+    kind: prompt
+    closing: done
+    slots: [case_path]
+    max_blocks: 3
+    extended: true
+  - id: "3a"
+    step: 0
+    title: "The four files"
+    kind: check
+    closing: next
+    slots: [tabs, zero_leading_fields]
+  - id: "3b"
+    step: 0
+    title: "What each file is for, and the first commit"
+    kind: think
+    closing: question
+    slots: []
+  - id: "4"
+    step: 1
+    title: "The learner reads the brief first"
+    kind: think
+    closing: question
+    slots: [agent_name]
+  - id: "5"
+    step: 1
+    title: "Prompt 1"
+    kind: prompt
+    closing: done
+    slots: []
+  - id: "6"
+    step: 1
+    title: "Which questions are worth asking?"
+    kind: think
+    closing: question
+    slots: [handover_name, open_points, user_role]
+  - id: "7"
+    step: 1
+    title: "You are the client"
+    kind: say
+    closing: question
+    slots: [customer_answers]
+  - id: "8"
+    step: 1
+    title: "Agree what \"done\" means"
+    kind: think
+    closing: question
+    slots: [done_sentence]
+  - id: "9"
+    step: 2
+    title: "Prompt 2"
+    kind: prompt
+    closing: done
+    slots: [customer_answers, handover_name, user_role]
+  - id: "10a"
+    step: 2
+    title: "Four words"
+    kind: teach
+    closing: next
+    slots: []
+  - id: "10b"
+    step: 2
+    title: "Check 1: which rules can the model skip?"
+    kind: think
+    closing: question
+    slots: [channel, handover_name, spec_watch, user_role]
+  - id: "11"
+    step: 2
+    title: "Check 2: can code check every expected result?"
+    kind: think
+    closing: question
+    slots: [handover_name]
+  - id: "12"
+    step: 2
+    title: "Check 3: does every rule and every decision have a row?"
+    kind: think
+    closing: question
+    slots: [channel, handover_name]
+  - id: "13"
+    step: 2
+    title: "One correction"
+    kind: prompt
+    closing: done
+    slots: [handover_name, user_role]
+  - id: "14"
+    step: 2
+    title: "The yes, and gate 1"
+    kind: think
+    closing: question
+    slots: []
+  - id: "15"
+    step: 3
+    title: "The tools prompt"
+    kind: prompt
+    closing: done
+    slots: [agent_name]
+  - id: "16"
+    step: 3
+    title: "The learner runs the checks"
+    kind: check
+    closing: done_paste
+    slots: []
+  - id: "17"
+    step: 3
+    title: "Read tools.py in four places"
+    kind: think
+    closing: question
+    slots: [user_role]
+  - id: "18"
+    step: 3
+    title: "One rule through every file, and commit"
+    kind: prompt
+    closing: done
+    slots: []
+  - id: "19"
+    step: 3
+    title: "The agent prompt"
+    kind: prompt
+    closing: done
+    slots: [channel, user_role]
+  - id: "20"
+    step: 3
+    title: "Five facts in agent.py"
+    kind: prompt
+    closing: done
+    slots: []
+  - id: "21"
+    step: 3
+    title: "The first live call, and gate 2"
+    kind: check
+    closing: done_paste
+    slots: [agent_name, hand_calls, user_role]
+    max_blocks: 4
+  - id: "22"
+    step: 4
+    title: "The test prompt"
+    kind: prompt
+    closing: next
+    slots: []
+  - id: "23"
+    step: 4
+    title: "By hand: the first of three riskiest rows"
+    kind: check
+    closing: done_paste
+    slots: [agent_name, hand_calls, handover_name, riskiest_rows]
+    max_blocks: 4
+  - id: "24"
+    step: 4
+    title: "By hand: the second row"
+    kind: check
+    closing: done_paste
+    optional: true
+    slots: [handover_name, riskiest_rows]
+    max_blocks: 3
+  - id: "25"
+    step: 4
+    title: "By hand: the third row"
+    kind: check
+    closing: done_paste
+    optional: true
+    slots: [riskiest_rows]
+    max_blocks: 3
+  - id: "26"
+    step: 4
+    title: "Two commands"
+    kind: prompt
+    closing: done
+    slots: []
+  - id: "27"
+    step: 4
+    title: "Run everything, and gate 3"
+    kind: check
+    closing: done_paste
+    slots: []
+    max_blocks: 2
+    extended: true
+  - id: "28a"
+    step: 4
+    title: "Read one call, even when all is green"
+    kind: think
+    closing: question
+    slots: [agent_name, user_role]
+    max_blocks: 2
+  - id: "28b"
+    step: 4
+    title: "Commit the tests"
+    kind: prompt
+    closing: done
+    slots: [agent_name, user_role]
+  - id: "29"
+    step: 5
+    title: "One red row: agent or test?"
+    kind: think
+    closing: question
+    slots: [agent_name, handover_name, user_role]
+  - id: "30"
+    step: 5
+    title: "A diagnosis that changes nothing"
+    kind: prompt
+    closing: done
+    slots: [agent_name, handover_name, user_role]
+  - id: "31"
+    step: 5
+    title: "The fix that matches, and its diff"
+    kind: prompt
+    closing: done
+    slots: []
+    max_blocks: 2
+  - id: "32"
+    step: 5
+    title: "See a check fail once"
+    kind: prompt
+    closing: done
+    slots: []
+    max_blocks: 2
+  - id: "33"
+    step: 6
+    title: "The close prompt"
+    kind: prompt
+    closing: done
+    slots: []
+  - id: "34"
+    step: 6
+    title: "The learner says the close"
+    kind: think
+    closing: question
+    slots: [agent_name, channel, reference_close]
+  - id: "35"
+    step: 6
+    title: "One question back, and the trail"
+    kind: prompt
+    closing: done
+    slots: []
+  - id: "36"
+    step: 6
+    title: "From memory"
+    kind: think
+    closing: question
+    slots: []
+  - id: "37"
+    step: 6
+    title: "What changes in the next build"
+    kind: teach
+    closing: question
+    slots: [agent_name]

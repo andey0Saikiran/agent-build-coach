@@ -1,0 +1,23 @@
+slug: courier-hotline
+title: Delivery hotline (parcel status and rescheduling)
+company: Kranich Express
+agent_name: Lena
+channel: voice
+user_role: caller
+handover_name: handover
+tabs:
+- Brief
+- Rules
+- Parcels
+has_test_scenarios: false
+difficulty: easy
+tags:
+- voice
+- lookup
+- reschedule
+- starter
+zero_leading_fields:
+- delivery_postcode
+summary: 'A parcel courier wants a phone agent for the delivery hotline: parcel status,
+  moving a delivery to another day, and a clean handover for everything else. The
+  brief brings rules and parcels but no test cases.'

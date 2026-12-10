@@ -1,0 +1,27 @@
+slug: isp-troubleshooting
+title: Internet provider troubleshooting and tickets
+company: StreamLink
+agent_name: Sam
+channel: voice
+user_role: customer
+handover_name: ticket
+tabs:
+- Brief
+- Decision tree
+- Rules
+- Tools
+- Customers
+- Test scenarios
+has_test_scenarios: true
+difficulty: easy
+tags:
+- voice
+- decision-tree
+- ticket
+- one-tool
+zero_leading_fields:
+- phone
+summary: An internet provider wants an agent that walks a customer through a fixed
+  troubleshooting tree one step at a time, and opens a technician ticket only when
+  the steps fail. The brief brings the tree, the rules, a ticket tool and seven test
+  rows.

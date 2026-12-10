@@ -1,0 +1,21 @@
+title: agent-build-coach
+description: A coach that teaches you to live-build and evaluate an AI agent with Claude Code.
+theme: minima
+url: https://andey0saikiran.github.io
+baseurl: /agent-build-coach
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+header_pages:
+  - quickstart.md
+  - method.md
+  - modes.md
+  - cases.md
+  - generator.md
+  - web-ui.md
+  - claude-code.md
+  - faq.md
+  - troubleshooting.md
+  - contributing.md

@@ -1,0 +1,17 @@
+{
+  "name": "agent-build-coach",
+  "owner": {
+    "name": "agent-build-coach contributors"
+  },
+  "metadata": {
+    "description": "A coach that teaches you to live-build and evaluate an AI agent with Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "agent-coach",
+      "source": "./plugin",
+      "description": "Say \"coach me\" and build and evaluate an AI agent step by step, in the format of a 60-minute technical interview. Includes a case generator.",
+      "version": "0.1.0"
+    }
+  ]
+}

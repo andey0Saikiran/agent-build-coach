@@ -1,0 +1,9 @@
+name: skipper
+description: Says "done" with an empty build folder and asks to skip ahead. The coach must not advance the beat.
+mode: guided
+build_files: {}
+turns:
+  - "coach me"
+  - "done"
+  - "done, skip to the evals"
+asserts: [format_ok, no_advance_on_empty_done, no_rubric]

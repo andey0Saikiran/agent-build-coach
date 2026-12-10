@@ -1,0 +1,10 @@
+{
+  "name": "agent-coach",
+  "version": "0.1.0",
+  "description": "Coach that teaches you to live-build and evaluate an AI agent with Claude Code: spec, tools tested without the model, the agent, simulated-user evals graded in code, one fix, a close.",
+  "author": {
+    "name": "agent-build-coach contributors"
+  },
+  "license": "MIT",
+  "keywords": ["coach", "agents", "evals", "interview", "claude-code"]
+}

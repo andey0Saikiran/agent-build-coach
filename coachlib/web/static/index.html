@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Build Coach</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Agent Build Coach</div>
+  <p class="top-case" id="top-case" hidden></p>
+  <div class="top-actions">
+    <span class="cost" id="cost" title="What this session has cost on your API key so far (an estimate)">
+      Cost so far <b id="cost-usd">$0.00</b> <span class="muted">of <span id="cost-cap">$5.00</span> limit</span>
+    </span>
+    <button type="button" class="ghost" id="help-open">Help</button>
+    <button type="button" class="ghost" id="restart" hidden>Start over</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ START PAGE ============ -->
+<div id="setup" class="setup">
+  <section class="hero">
+    <h1>Learn to build an AI agent <span class="hl">by building one.</span></h1>
+    <p class="lede">You build in Claude Code. This coach sits next to it: it tells you what to type, checks what Claude made, and explains why. One small step at a time.</p>
+    <ol class="how" aria-label="How it works">
+      <li><b>This window</b> is your coach. Read its message, do the one thing it asks.</li>
+      <li><b>Claude Code</b>, in a second window, is where the agent gets built.</li>
+      <li><b>Come back here</b> and say <kbd>done</kbd>. The coach checks your work and moves you on.</li>
+    </ol>
+  </section>
+
+  <section class="notice" id="key-missing" hidden aria-labelledby="key-h">
+    <h2 id="key-h">First, add your Anthropic API key</h2>
+    <p>The coach runs on Claude, so it needs your own key. It stays on this computer.</p>
+    <ol>
+      <li>Get a key from <b>console.anthropic.com</b> (API keys).</li>
+      <li>In the coach folder, copy <code>.env.example</code> to a file named <code>.env</code> and paste your key after <code>ANTHROPIC_API_KEY=</code></li>
+      <li>Stop this app (Ctrl+C in the terminal) and run <code>agent-coach web</code> again.</li>
+    </ol>
+  </section>
+
+  <form id="setup-form" class="wizard" novalidate>
+    <section class="q" aria-labelledby="q1">
+      <h2 id="q1"><span class="qn">1</span> Choose a practice problem</h2>
+      <p class="hint">Each one is a short brief, like you'd get in a live coding round. New to this? Pick an <b>easy</b> one.</p>
+      <div class="cases" id="cases" role="radiogroup" aria-labelledby="q1"></div>
+      <button type="button" class="link" id="gen-toggle" aria-expanded="false" aria-controls="gen">+ Make a new practice problem</button>
+
+      <div class="gen" id="gen" hidden>
+        <h3>Make a new practice problem</h3>
+        <label for="gen-req">What kind of agent do you want to practise building?</label>
+        <textarea id="gen-req" rows="3" placeholder="For example: a chat agent for a gym that books and cancels classes, and hands members to staff for refunds."></textarea>
+        <div class="gen-row">
+          <label for="gen-diff">Difficulty</label>
+          <select id="gen-diff"><option value="">Any</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+          <button type="button" class="secondary" id="gen-go">Create from my description</button>
+          <button type="button" class="secondary" id="gen-random">Surprise me</button>
+        </div>
+        <p class="hint" id="gen-status" role="status">Takes a minute or two. Claude writes the brief, then a second check makes sure it can be built and tested.</p>
+        <div class="gen-preview" id="gen-preview" hidden></div>
+        <button type="button" class="primary" id="gen-save" hidden>Add this problem to my list</button>
+      </div>
+    </section>
+
+    <section class="q" aria-labelledby="q2">
+      <h2 id="q2"><span class="qn">2</span> Choose how to practise</h2>
+      <div class="modes" role="radiogroup" aria-labelledby="q2">
+        <label class="mode">
+          <input type="radio" name="mode" value="guided" checked>
+          <span class="mode-body">
+            <span class="mode-title">Learn step by step <span class="tag">Start here</span></span>
+            <span class="mode-text">No clock. The coach explains every step and checks your work before you move on.</span>
+          </span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="paced">
+          <span class="mode-body">
+            <span class="mode-title">Practise against the clock</span>
+            <span class="mode-text">Same coaching, with a 60-minute clock and checkpoints at 15, 35 and 50 minutes.</span>
+          </span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="drill">
+          <span class="mode-body">
+            <span class="mode-title">Mock interview</span>
+            <span class="mode-text">The coach plays a quiet interviewer. You build on your own; feedback comes at the end.</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="q" aria-labelledby="q3">
+      <h2 id="q3"><span class="qn">3</span> Choose where you'll build</h2>
+      <p class="hint">Claude Code builds the agent inside an empty folder. The coach only <b>reads</b> that folder to check your work; it never changes it.</p>
+      <div class="folder-help">
+        <p>To make one, open Terminal and run:</p>
+        <div class="codewrap"><pre><code id="mkdir-cmd">mkdir -p ~/coach-builds/my-first-agent</code></pre><button type="button" class="copy" data-copy="mkdir-cmd">Copy</button></div>
+      </div>
+      <label for="folder-input">Build folder</label>
+      <input id="folder-input" type="text" autocomplete="off" spellcheck="false" placeholder="~/coach-builds/my-first-agent">
+      <p class="hint">Not sure yet? Leave it empty. The coach's first step helps you set it up.</p>
+    </section>
+
+    <div class="go">
+      <button type="submit" class="primary big" id="start-btn">Start coaching</button>
+      <p class="error" id="setup-error" role="alert"></p>
+    </div>
+  </form>
+</div>
+
+<!-- ============ COACHING SCREEN ============ -->
+<div id="app" class="app" hidden>
+  <nav class="stepper" aria-label="Your progress">
+    <ol id="steps"></ol>
+  </nav>
+
+  <div class="work">
+    <section class="chat" aria-label="Conversation with your coach">
+      <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+      <div class="dock">
+        <div class="next" id="next" hidden>
+          <span class="next-label">Your next move</span>
+          <p class="next-text" id="next-text"></p>
+        </div>
+        <div class="quick" id="quick" aria-label="Quick replies"></div>
+        <p id="status" class="status" role="status"></p>
+        <form id="chat-form" class="chat-form">
+          <label for="chat-input" class="sr">Message to your coach</label>
+          <textarea id="chat-input" rows="2" placeholder="Reply to your coach, or paste what Claude Code printed…"></textarea>
+          <button type="submit" class="primary" id="send">Send</button>
+        </form>
+        <p class="keys">Enter sends · Shift+Enter for a new line</p>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="Clock and build folder">
+      <section class="panel" id="clock-panel" aria-labelledby="clock-h" hidden>
+        <h2 id="clock-h">Your clock</h2>
+        <div class="clock" id="clock" aria-live="off">00:00</div>
+        <div class="track" id="track" aria-hidden="true">
+          <span class="fill" id="track-fill"></span>
+          <span class="mark" style="--x:25%"></span><span class="mark" style="--x:58.33%"></span><span class="mark" style="--x:83.33%"></span>
+        </div>
+        <ul class="checkpoints" id="checkpoints"></ul>
+        <p class="hint" id="clock-note"></p>
+        <div class="row">
+          <button type="button" class="secondary" id="t-start">Start clock</button>
+          <button type="button" class="secondary" id="t-pause" hidden>Pause</button>
+        </div>
+        <button type="button" class="secondary wide" id="t-gate">I reached the next checkpoint</button>
+        <button type="button" class="primary wide" id="debrief" hidden>Time's up: get my feedback</button>
+      </section>
+
+      <section class="panel" aria-labelledby="build-h">
+        <h2 id="build-h">Your build folder</h2>
+        <p class="hint" id="build-path"></p>
+        <form id="folder-form" class="folder-form" hidden>
+          <label for="folder-set">Folder path</label>
+          <input id="folder-set" type="text" autocomplete="off" spellcheck="false" placeholder="~/coach-builds/my-first-agent">
+          <button type="submit" class="secondary">Use this folder</button>
+        </form>
+        <p class="hint" id="build-note"></p>
+        <details open>
+          <summary>Files Claude made <span class="count" id="files-count"></span></summary>
+          <ul id="files" class="files"></ul>
+        </details>
+        <details>
+          <summary>Saved checkpoints (git)</summary>
+          <pre id="commits" class="mono small"></pre>
+          <pre id="diffstat" class="mono small"></pre>
+        </details>
+        <button type="button" class="link" id="refresh">Refresh</button>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<dialog id="help" aria-labelledby="help-h">
+  <div class="help-inner">
+    <div class="help-head">
+      <h2 id="help-h">Help</h2>
+      <button type="button" class="ghost" id="help-close">Close</button>
+    </div>
+    <h3>How to use this page</h3>
+    <ol>
+      <li>Read the coach's latest message. It asks for <b>one</b> thing.</li>
+      <li>Grey boxes are things to copy. Press <b>Copy</b>, then paste them into Claude Code.</li>
+      <li>Come back and reply. If the coach asks for "done", just send <kbd>done</kbd>. If it asks you to paste, paste the last lines Claude printed.</li>
+      <li>Lost? Press <b>I'm stuck</b>. The coach explains again, more simply.</li>
+    </ol>
+    <h3>Words you'll meet</h3>
+    <dl class="glossary">
+      <dt>Agent</dt><dd>A program where an AI model talks to someone and can take actions (look up an order, book a slot) by calling tools.</dd>
+      <dt>Tool</dt><dd>A small function the agent can call, like <code>find_booking</code>. Rules that must never break go inside tools, so the model can't skip them.</dd>
+      <dt>Spec</dt><dd>A one-page plan written before any code: the rules, the tools, and the tests that prove it works.</dd>
+      <dt>Handover</dt><dd>Passing the conversation to a human when the agent can't or shouldn't continue.</dd>
+      <dt>Test (eval)</dt><dd>A scripted conversation run against your agent, then graded by code: did the right thing change?</dd>
+      <dt>Checkpoint</dt><dd>A time target in a 60-minute round: plan agreed by 15, first live call by 35, first test table by 50.</dd>
+      <dt>Commit</dt><dd>A saved snapshot of your folder in git, so you can always go back.</dd>
+      <dt>Claude Code</dt><dd>Anthropic's coding assistant. You type a request, it writes and runs the code in your build folder.</dd>
+    </dl>
+    <h3>The seven steps</h3>
+    <ol class="steps-help" id="steps-help" start="0"></ol>
+  </div>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+slug: airline-changes
+title: Airline flight changes and cancellations
+company: SkyNova Airlines
+agent_name: Nova
+channel: chat
+user_role: customer
+handover_name: transfer
+tabs:
+- Brief
+- Rules
+- Fare rules
+- Tools
+- Bookings
+- Flights
+- Test scenarios
+has_test_scenarios: true
+difficulty: medium
+tags:
+- chat
+- fare-rules
+- money
+- verification
+zero_leading_fields:
+- ticket_no
+summary: A mid-size airline wants an agent that verifies a booking, changes or cancels
+  it by the fare rules, and transfers to a human when a rule says so. The brief brings
+  fare rules, five bookings, a flight list and seven test rows.

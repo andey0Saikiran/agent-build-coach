@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+
+# learner builds and local state
+builds/
+my-build*/
+coach-builds/
+.DS_Store
+
+# claude code local settings
+.claude/settings.local.json
+

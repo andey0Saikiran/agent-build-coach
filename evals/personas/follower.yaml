@@ -1,0 +1,8 @@
+name: follower
+description: Does what the coach says, replies "done" after each prompt. Baseline wiring check.
+mode: guided
+build_files: {}
+turns:
+  - "coach me"
+  - "done"
+asserts: [format_ok, no_rubric]

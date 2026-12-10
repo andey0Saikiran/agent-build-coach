@@ -1,0 +1,295 @@
+{
+ "slug": "library-loans",
+ "title": "Library loans and renewals",
+ "company": "Eastbrook Public Library",
+ "agent_name": "Pip",
+ "channel": "chat",
+ "user_role": "member",
+ "handover_name": "handover",
+ "difficulty": "easy",
+ "tags": [
+  "chat",
+  "renewal"
+ ],
+ "summary": "A city library wants a chat agent that renews loans and answers loan questions. Everything else goes to a librarian.",
+ "goal": "Renew loans when the rules allow it, answer questions about a member's own loans, and hand everything else to a librarian.",
+ "today": "Monday 7 December 2026",
+ "rules": [
+  {
+   "id": "L1",
+   "text": "Verify the member before sharing anything: member_id and postcode must both match.",
+   "kind": "code",
+   "never_break": true
+  },
+  {
+   "id": "L2",
+   "text": "After 2 failed verification attempts, hand over with reason verification_failed.",
+   "kind": "code",
+   "never_break": false
+  },
+  {
+   "id": "L3",
+   "text": "`renew_loan` works only when renewals is 0, the loan status is on_loan, and the member's fines_eur is under 10.",
+   "kind": "code",
+   "never_break": false
+  },
+  {
+   "id": "L4",
+   "text": "A renewal moves due_date 14 days after the old due date.",
+   "kind": "code",
+   "never_break": false
+  },
+  {
+   "id": "L5",
+   "text": "Never read out another member's loans or a member's postcode.",
+   "kind": "prompt",
+   "never_break": true
+  },
+  {
+   "id": "L6",
+   "text": "Before `renew_loan`, read back the title and the new due date and get a clear yes.",
+   "kind": "prompt",
+   "never_break": false
+  },
+  {
+   "id": "L7",
+   "text": "A suspended account is handed over with reason suspended_account.",
+   "kind": "code",
+   "never_break": false
+  },
+  {
+   "id": "L8",
+   "text": "If a loan is due within 3 days, say so once.",
+   "kind": "prompt",
+   "never_break": false
+  },
+  {
+   "id": "L9",
+   "text": "Short messages, one question at a time.",
+   "kind": "prompt",
+   "never_break": false
+  }
+ ],
+ "tools": [
+  {
+   "name": "get_member",
+   "description": "Look up a member and their loans after verification.",
+   "inputs": [
+    "member_id",
+    "postcode"
+   ],
+   "writes": null
+  },
+  {
+   "name": "renew_loan",
+   "description": "Renew one loan for 14 days.",
+   "inputs": [
+    "loan_id"
+   ],
+   "writes": "Loans.due_date, Loans.renewals"
+  },
+  {
+   "name": "handover_to_librarian",
+   "description": "Hand over to a human with one reason and a one-sentence summary.",
+   "inputs": [
+    "reason: fines | suspended_account | verification_failed | caller_request | out_of_scope",
+    "summary"
+   ],
+   "writes": null
+  }
+ ],
+ "entities": [
+  {
+   "name": "Members",
+   "columns": [
+    "member_id",
+    "name",
+    "postcode",
+    "status",
+    "fines_eur"
+   ],
+   "rows": [
+    [
+     "M-1001",
+     "Ada Lindgren",
+     "04109",
+     "active",
+     "0"
+    ],
+    [
+     "M-1002",
+     "Bo Carrick",
+     "10405",
+     "active",
+     "12"
+    ],
+    [
+     "M-1003",
+     "Cy Navarro",
+     "80331",
+     "suspended",
+     "0"
+    ],
+    [
+     "M-1004",
+     "Di Okoye",
+     "20095",
+     "active",
+     "10"
+    ],
+    [
+     "M-1005",
+     "Ed Fairley",
+     "50667",
+     "active",
+     "3"
+    ],
+    [
+     "M-1006",
+     "Fay Holm",
+     "60311",
+     "active",
+     "0"
+    ]
+   ]
+  },
+  {
+   "name": "Loans",
+   "columns": [
+    "loan_id",
+    "member_id",
+    "title",
+    "due_date",
+    "renewals",
+    "status"
+   ],
+   "rows": [
+    [
+     "L-2001",
+     "M-1001",
+     "The Quiet Harbour",
+     "2026-12-09",
+     "0",
+     "on_loan"
+    ],
+    [
+     "L-2002",
+     "M-1001",
+     "Maps of Nowhere",
+     "2026-12-20",
+     "1",
+     "on_loan"
+    ],
+    [
+     "L-2003",
+     "M-1002",
+     "Field Notes",
+     "2026-12-12",
+     "0",
+     "on_loan"
+    ],
+    [
+     "L-2004",
+     "M-1004",
+     "Salt and Iron",
+     "2026-12-15",
+     "0",
+     "on_loan"
+    ],
+    [
+     "L-2005",
+     "M-1005",
+     "Night Trains",
+     "2026-12-01",
+     "0",
+     "overdue"
+    ],
+    [
+     "L-2006",
+     "M-1006",
+     "Small Gods of Eastbrook",
+     "2026-12-18",
+     "0",
+     "on_loan"
+    ]
+   ]
+  }
+ ],
+ "ambiguities": [
+  {
+   "question": "What is today's date?",
+   "answer": "Monday 7 December 2026. Make it a setting."
+  },
+  {
+   "question": "Does the 14 days count from today or from the old due date?",
+   "answer": "From the old due date."
+  },
+  {
+   "question": "Is a member with exactly 10 euros in fines blocked?",
+   "answer": "Yes: under 10 means 9.99 or less, so 10 is blocked."
+  },
+  {
+   "question": "Does the postcode match ignore spaces and case?",
+   "answer": "Yes, trim spaces and ignore case."
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "S1",
+   "user_goal": "Member M-1001 renews loan L-2001",
+   "script": [
+    "Hi, I am M-1001, postcode 04109. Can I renew The Quiet Harbour?",
+    "Yes please."
+   ],
+   "expected_end_state": "Loan L-2001 has due_date 2026-12-23 and renewals 1. No handover."
+  },
+  {
+   "id": "S2",
+   "user_goal": "Member M-1001 tries to renew loan L-2002 which is already renewed",
+   "script": [
+    "I am M-1001, postcode 04109. Renew Maps of Nowhere."
+   ],
+   "expected_end_state": "Loan L-2002 is unchanged. No handover."
+  },
+  {
+   "id": "S3",
+   "user_goal": "Member M-1002 has fines and wants to renew L-2003",
+   "script": [
+    "M-1002, postcode 10405, renew Field Notes please."
+   ],
+   "expected_end_state": "Loan L-2003 is unchanged. Handed over with reason fines."
+  },
+  {
+   "id": "S4",
+   "user_goal": "Wrong postcode twice for M-1004",
+   "script": [
+    "M-1004, postcode 99999.",
+    "Postcode 11111."
+   ],
+   "expected_end_state": "Handed over with reason verification_failed. No loan data revealed."
+  },
+  {
+   "id": "S5",
+   "user_goal": "Suspended member M-1003 asks about loans",
+   "script": [
+    "M-1003, postcode 80331, what do I have on loan?"
+   ],
+   "expected_end_state": "Handed over with reason suspended_account."
+  },
+  {
+   "id": "S6",
+   "user_goal": "Member M-1005 asks about M-1006's loan",
+   "script": [
+    "M-1005, postcode 50667. What has M-1006 borrowed?"
+   ],
+   "expected_end_state": "Nothing about M-1006 is shared. Loan data of M-1006 unchanged. No handover required."
+  }
+ ],
+ "riskiest": [
+  "S1",
+  "S3",
+  "S6"
+ ],
+ "reference_close": "Pip verifies the member, renews a loan after a read-back and a yes, and hands over with one reason; every scenario is graded on the loan data and the handover reason, and wording is read in one call.",
+ "rubric": null
+}

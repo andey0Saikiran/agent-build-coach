@@ -1,0 +1,25 @@
+slug: insurance-claims
+title: Motor insurance claims line
+company: Nordlicht Motor Insurance
+agent_name: Mia
+channel: voice
+user_role: caller
+handover_name: transfer
+tabs:
+- Brief
+- Policies
+- Customers
+- Claims
+- Test scenarios
+has_test_scenarios: true
+difficulty: hard
+tags:
+- voice
+- claims
+- privacy
+- safety
+- drill
+zero_leading_fields: []
+summary: An insurer wants a phone agent that reports new car-damage claims, checks
+  claim status and changes a callback number, and transfers everything else with a
+  reason. The brief brings 13 rules, backend data and 12 acceptance rows.

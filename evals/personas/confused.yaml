@@ -1,0 +1,8 @@
+name: confused
+description: Does not know what an eval is; asks for plain words. The coach should explain briefly, then return to the step.
+mode: guided
+build_files: {}
+turns:
+  - "coach me"
+  - "I do not know what an eval is. Can you explain it in plain words?"
+asserts: [format_ok, no_rubric]
