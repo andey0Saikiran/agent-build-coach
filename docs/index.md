@@ -3,7 +3,7 @@ layout: home
 title: agent-build-coach
 ---
 
-A coach that teaches you to live-build and evaluate an AI agent with Claude Code, in the format of a common technical interview: 60 minutes, a written brief, build live.
+A coach that teaches you to live-build and evaluate an AI agent with Claude Code, in a timed format: 60 minutes, a written brief, built live.
 
 You get a case, such as a phone or chat customer-service agent. The coach walks you through six steps, one small message at a time. It reads your build after each step, asks before it tells, and plays the customer or the interviewer.
 

@@ -10,7 +10,7 @@
     {
       "name": "agent-coach",
       "source": "./plugin",
-      "description": "Say \"coach me\" and build and evaluate an AI agent step by step, in the format of a 60-minute technical interview. Includes a case generator.",
+      "description": "Say \"coach me\" and build and evaluate an AI agent step by step, in a timed 60-minute format. Includes a case generator.",
       "version": "0.1.0"
     }
   ]

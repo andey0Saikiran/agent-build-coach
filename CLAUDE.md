@@ -1,6 +1,6 @@
 # agent-build-coach
 
-A coach that teaches people to live-build and evaluate an AI agent with Claude Code, in the format of a common technical interview: 60 minutes, a written brief, built live. Two ways to use it: the Claude Code plugin in `plugin/`, and a local web UI (`agent-coach web`) on your own Anthropic API key. `CONTRACTS.md` is the single source of truth for interfaces.
+A coach that teaches people to live-build and evaluate an AI agent with Claude Code, in a timed format: 60 minutes, a written brief, built live. Two ways to use it: the Claude Code plugin in `plugin/`, and a local web UI (`agent-coach web`) on your own Anthropic API key. `CONTRACTS.md` is the single source of truth for interfaces.
 
 ## When a user says "coach me"
 

@@ -6,5 +6,5 @@
     "name": "agent-build-coach contributors"
   },
   "license": "MIT",
-  "keywords": ["coach", "agents", "evals", "interview", "claude-code"]
+  "keywords": ["coach", "agents", "evals", "timed-build", "claude-code"]
 }

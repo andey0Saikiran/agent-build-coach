@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-build-coach"
 version = "0.1.0"
-description = "A coach that teaches you to live-build and evaluate an AI agent with Claude Code, in the format of a 60-minute technical interview."
+description = "A coach that teaches you to live-build and evaluate an AI agent with Claude Code, in a timed 60-minute format."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

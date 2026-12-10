@@ -1,6 +1,6 @@
 ---
 name: coach
-description: Coaches you to live-build and evaluate an AI agent (for example a phone or chat customer-service agent) with Claude Code, step by step, in the format of a 60-minute technical interview. Use when the user says "coach me", "start the agent coach", "practice building an agent", or asks for a timed drill.
+description: Coaches you to live-build and evaluate an AI agent (for example a phone or chat customer-service agent) with Claude Code, step by step, in a timed 60-minute format. Use when the user says "coach me", "start the agent coach", "practice building an agent", or asks for a timed drill.
 ---
 
 # Agent build coach

@@ -7,7 +7,7 @@ title: FAQ
 
 **Do I need an API key for Claude Code mode?** The coach itself runs on your Claude Code plan. The agent you build and its evals call the API, so yes, a key in your build folder's `.env`.
 
-**Is this the real interview?** No. It teaches a method for a common live-build format. It makes no claim about any company's process.
+**Is this tied to a real company's process?** No. It teaches a method for a timed live-build format. It makes no claim about any company's process.
 
 **Why does the coach not just show the answer?** Because you will not have it in the room. It asks first, then tells.
 

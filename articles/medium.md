@@ -1,8 +1,8 @@
 # Learning to build an AI agent live, with an AI coach
 
-*How I prepared for a one-hour agent-building interview, and why I open-sourced the coach.*
+*A step-by-step coach for building and testing an AI agent in one hour, and why I open-sourced it.*
 
-I prepared for a live agent-building interview: sixty minutes, a written brief from a fictional client, and an empty folder. I tried to practice alone, and it did not work. So I built a coach with Claude Code, practised with it, and then turned it into an open-source project. This is what the problem was and what helped.
+I wanted a repeatable way to learn one skill: take a written brief from a client, start from an empty folder, and have a working, tested AI agent within an hour. Reading about it did not teach it, and practising alone did not either. So I built a coach with Claude Code, used it on case after case, and turned it into an open-source project. This is what the problem was and what helped.
 
 ## Why live agent building is hard
 
@@ -14,7 +14,7 @@ First, they start building before they understand. The brief says "verify the ca
 
 Second, they put every rule in the prompt. It works in the first conversation and breaks in the fifth, because a model can skip a sentence. A rule such as "a parcel can be rescheduled only once" belongs in a tool that refuses, not in a polite request.
 
-Third, they never prove anything. They chat with the agent a few times, say "looks good", and run out of time. An interviewer cannot tell that from luck, and neither can you.
+Third, they never prove anything. They chat with the agent a few times, say "looks good", and run out of time. Nobody watching can tell that from luck, and neither can you.
 
 Practising alone makes this worse. Nobody asks you the question you forgot to ask, and nobody reads your spec and says "this rule has no check".
 
@@ -52,7 +52,7 @@ So the coach changed in three ways.
 
 **It asks before it tells.** Before it explains why a rule belongs in code, it asks you where you would put it. Before it shows a gap in your spec, it asks which rule you think has no check. When you are wrong, you find out in your own words, which is the part that sticks.
 
-It has three modes. Guided has no clock. Paced adds the minutes and the three gates. In drill the coach turns into the interviewer: it answers client questions the way the client would, adds one curveball, does not help, and scores you at the end against a rubric you have not seen.
+It has three modes. Guided has no clock. Paced adds the minutes and the three gates. In drill the coach goes quiet and plays the client: it answers questions the way the client would, adds one curveball, does not help, and scores you at the end against a rubric you have not seen.
 
 ## The case generator
 
