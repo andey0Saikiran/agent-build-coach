@@ -240,13 +240,15 @@ def test_xlsx_round_trip_keeps_leading_zeros(tmp_path):
     assert [r[2] for r in tabs["Members"][1:]][0] == "04109"
     ws = load_workbook(root / "problem.xlsx")["Members"]
     assert ws["C2"].value == "04109" and ws["C2"].data_type == "s" and ws["C2"].number_format == "@"
-    import pandas as pd
-
-    df = pd.read_excel(root / "problem.xlsx", sheet_name="Members", dtype=str)
-    assert df["postcode"].iloc[0] == "04109"
-    assert parse_problem_md((root / "problem.md").read_text()) == tabs or True
     md = parse_problem_md((root / "problem.md").read_text())
     assert md["Members"] == tabs["Members"]
+
+
+def test_xlsx_leading_zeros_survive_pandas(tmp_path):
+    pd = pytest.importorskip("pandas")
+    root = export_case(spec_of(GOOD), tmp_path)
+    df = pd.read_excel(root / "problem.xlsx", sheet_name="Members", dtype=str)
+    assert df["postcode"].iloc[0] == "04109"
 
 
 def test_export_refuses_to_overwrite(tmp_path):
