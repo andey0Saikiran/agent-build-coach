@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SELF_SCANNERS = {"tests/test_method.py", "tests/test_privacy.py"}  # these hold the forbidden words as patterns
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "node_modules"}
-GITHUB_OK = ("an" + "dey0" + "Sai" + "kiran", "an" + "dey0" + "sai" + "kiran")
+GITHUB_OK = ("an" + "dey0" + "Sai" + "kiran", "an" + "dey0" + "sai" + "kiran",
+             "medium.com/@" + "saiki." + "an" + "dey/")  # the published article's author URL
 
 PLAIN = [
     "Par" + "loa",

@@ -19,6 +19,7 @@ Bundled cases are fictional; nothing here refers to any real company's process. 
 
 One rule I would pass on: code only if the model can't skip it.
 
+Full write-up on Medium: https://medium.com/@saiki.andey/learning-to-build-an-ai-agent-live-with-an-ai-coach-440a5d604a68
 Repo: https://github.com/andey0Saikiran/agent-build-coach
 Docs: https://andey0saikiran.github.io/agent-build-coach/
 
